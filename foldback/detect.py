@@ -41,7 +41,9 @@ def parse_json(text: str) -> Any | None:
         return None
     try:
         return json.loads(stripped)
-    except (ValueError, TypeError):
+    # RecursionError: deeply nested input (e.g. "[" * 100000 in a tool result)
+    # must fall through to text, not crash the caller's request.
+    except (ValueError, TypeError, RecursionError):
         return None
 
 
